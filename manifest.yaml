@@ -1,0 +1,73 @@
+schema_version: "1.0.0"
+id: "google.workspace"
+name: "Google Workspace"
+version: "0.1.0"
+plugin_type: "platform"
+sdk_version: ">=0.1.0,<0.2.0"
+runtime: "node"
+entrypoint: "src/plugin.js"
+command: ["node", "src/plugin.js"]
+description: "Official Sampati platform plugin for Google Workspace — collects read-only 2SV/MFA, user inventory, group, Drive sharing, and admin audit-log evidence."
+author: "VayuX Systems LLP"
+license: "MIT"
+homepage: "https://github.com/VayuX-Systems/sampati-plugin-google-workspace"
+permissions:
+  - scope: "https://www.googleapis.com/auth/admin.directory.user.readonly"
+    reason: "Inventory users, admin flags, 2SV enrollment/enforcement, and last login timestamps."
+    read_only: true
+  - scope: "https://www.googleapis.com/auth/admin.directory.group.readonly"
+    reason: "Count directory groups for access control visibility."
+    read_only: true
+  - scope: "https://www.googleapis.com/auth/admin.reports.audit.readonly"
+    reason: "Read admin and Drive external sharing audit event metadata."
+    read_only: true
+provides_evidence_types:
+  - "identity_config"
+  - "access_control_config"
+  - "logging_config"
+  - "security_config"
+config_schema:
+  - name: "customer_id"
+    label: "Google Workspace Customer ID"
+    type: "string"
+    description: "Use 'my_customer' for the primary Workspace account or the C0... customer ID."
+    required: false
+    default: "my_customer"
+  - name: "admin_email"
+    label: "Delegated Admin Email"
+    type: "string"
+    description: "Workspace admin email impersonated via domain-wide delegation."
+    required: true
+    placeholder: "admin@example.com"
+  - name: "service_account_email"
+    label: "Service Account Email"
+    type: "string"
+    description: "Google Cloud service account client_email with domain-wide delegation enabled."
+    required: true
+    placeholder: "sampati@project.iam.gserviceaccount.com"
+  - name: "api_base_url"
+    label: "Admin SDK Base URL"
+    type: "url"
+    description: "Google Admin SDK API root URL."
+    required: false
+    default: "https://admin.googleapis.com"
+  - name: "token_url"
+    label: "OAuth2 Token URL"
+    type: "url"
+    description: "Google OAuth2 token exchange URL."
+    required: false
+    default: "https://oauth2.googleapis.com/token"
+  - name: "dormant_days"
+    label: "Dormant Account Threshold (Days)"
+    type: "integer"
+    description: "Flag active users with no login beyond this many days."
+    required: false
+    default: 90
+    min_value: 7
+    max_value: 365
+  - name: "service_account_private_key"
+    label: "Service Account Private Key (PEM)"
+    type: "secret"
+    description: "RSA private key PEM for signing RS256 OAuth2 JWT assertions. Never logged or stored."
+    required: true
+    secret: true
