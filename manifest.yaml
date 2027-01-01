@@ -1,12 +1,12 @@
 schema_version: "1.0.0"
 id: "google.workspace"
 name: "Google Workspace"
-version: "0.1.0"
+version: "0.2.0"
 plugin_type: "platform"
 sdk_version: ">=0.1.0,<0.2.0"
-runtime: "node"
-entrypoint: "src/plugin.js"
-command: ["node", "src/plugin.js"]
+runtime: "binary"
+entrypoint: "bin/sampati-plugin-google-workspace"
+command: ["./bin/sampati-plugin-google-workspace"]
 description: "Official Sampati platform plugin for Google Workspace — collects read-only 2SV/MFA, user inventory, group, Drive sharing, and admin audit-log evidence."
 author: "VayuX Systems LLP"
 license: "MIT"
@@ -21,6 +21,9 @@ permissions:
   - scope: "https://www.googleapis.com/auth/admin.reports.audit.readonly"
     reason: "Read admin and Drive external sharing audit event metadata."
     read_only: true
+allowed_hosts:
+  - "admin.googleapis.com"
+  - "oauth2.googleapis.com"
 provides_evidence_types:
   - "identity_config"
   - "access_control_config"
