@@ -1,4 +1,6 @@
-# sampati-plugin-google-workspace
+<p align="center"><img src="https://raw.githubusercontent.com/Sampati-Plugins/.github/main/assets/sampati-banner.png" alt="Sampati — Compliance, Proven. 55+ verified plugins." width="100%"></p>
+
+# sampati-plugin-google-workspace — Google Workspace
 
 Official MIT-licensed Sampati platform plugin (`google.workspace`) for **Google Workspace** — collects read-only 2SV/MFA, user inventory, group, Drive sharing, and admin audit-log evidence.
 
@@ -44,3 +46,7 @@ See [docs/SETUP.md](docs/SETUP.md) for Google Cloud service account and Domain-W
 ## License
 
 MIT — © VayuX Systems LLP
+
+---
+
+<sub>The Google Workspace name is a trademark of its owner. Sampati is not affiliated with or endorsed by Google Workspace.</sub>
